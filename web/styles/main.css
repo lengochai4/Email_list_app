@@ -1,5 +1,5 @@
 /* ===================================================
-   CẤU HÌNH GIAO DIỆN CHUNG & CĂN GIỮA MÀN HÌNH
+   1. CẤU HÌNH GIAO DIỆN CHUNG & CĂN GIỮA MÀN HÌNH
    =================================================== */
 * {
     box-sizing: border-box;
@@ -13,33 +13,10 @@ body {
     color: #334155;
     line-height: 1.6;
     padding: 40px 15px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
     min-height: 100vh;
-}
 
-/* Khung viền màu trắng bọc toàn bộ nội dung ở giữa */
-.container, body > * {
-    /* Đảm bảo toàn bộ nội dung được gom trong card rộng tối đa 580px */
-}
-
-body {
-    /* Tạo khung card bao quanh tự động */
-}
-
-/* Áp dụng card container */
-body::before {
-    content: "";
-}
-
-/* Đóng khung nội dung web thành Card */
-body {
-    display: block;
-}
-
-body {
-    max-width: 620px;
+    /* Khung Card trắng ở giữa màn hình */
+    max-width: 640px;
     margin: 0 auto;
     background: #ffffff;
     padding: 35px 40px;
@@ -48,7 +25,7 @@ body {
 }
 
 /* ===================================================
-   LOGO & TIÊU ĐỀ
+   2. LOGO & CÁC TIÊU ĐỀ
    =================================================== */
 img {
     display: block;
@@ -57,29 +34,31 @@ img {
     height: auto;
 }
 
-h1 {
-    color: #0f766e; /* Màu xanh Teal đậm sang trọng */
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-top: 15px;
-    margin-bottom: 8px;
-    border-bottom: 2px solid #ccfbf1;
-    padding-bottom: 6px;
-}
-
-/* Tiêu đề chính trên cùng */
+/* Tiêu đề chính trên cùng (Survey / Thanks...) */
 body > h1:first-of-type {
     text-align: center;
     border-bottom: none;
     font-size: 1.8rem;
     color: #0d9488;
+    margin-bottom: 6px;
+}
+
+/* Các tiêu đề phân mục */
+h1 {
+    color: #0f766e;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 22px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #ccfbf1;
+    padding-bottom: 6px;
 }
 
 h2 {
     color: #0f766e;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     margin-top: 20px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 p {
@@ -90,7 +69,7 @@ p {
 }
 
 /* ===================================================
-   FORM & Ô NHẬP LIỆU
+   3. FORM & ĐỒNG BỘ 100% CÁC Ô NHẬP LIỆU (TEXT, EMAIL, DATE, SELECT)
    =================================================== */
 form {
     margin-top: 15px;
@@ -106,14 +85,20 @@ label {
     vertical-align: middle;
 }
 
+/* Đồng bộ kích thước, bo góc, viền cho Text, Email, Date và Select */
 input[type="text"],
 input[type="email"],
+input[type="date"],
 select {
+    font-family: inherit;
+    display: inline-block;
+    vertical-align: middle;
     width: calc(100% - 140px);
-    max-width: 320px;
-    padding: 9px 12px;
+    max-width: 330px;
+    height: 42px;                     /* Khóa chuẩn chiều cao 42px */
+    padding: 0 12px;                  /* Căn lề trong */
     border: 1.5px solid #cbd5e1;
-    border-radius: 7px;
+    border-radius: 8px;               /* Bo góc chuẩn */
     font-size: 0.95rem;
     color: #1e293b;
     background-color: #f8fafc;
@@ -121,40 +106,68 @@ select {
     outline: none;
 }
 
+/* Hiệu ứng viền xanh sáng khi bấm vào ô */
 input[type="text"]:focus,
 input[type="email"]:focus,
+input[type="date"]:focus,
 select:focus {
     border-color: #0d9488;
     background-color: #ffffff;
     box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
 }
 
-/* Radio & Checkbox */
+/* Căn chỉnh riêng cho ô Date để icon lịch nằm gọn gàng */
+input[type="date"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    font-size: 1.1rem;
+    opacity: 0.6;
+    padding: 2px;
+    transition: opacity 0.2s;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+}
+
+/* ===================================================
+   4. RADIO BUTTON & CHECKBOX
+   =================================================== */
 input[type="radio"],
 input[type="checkbox"] {
-    accent-color: #0d9488; /* Đổi màu xanh cho dấu tích/chấm tròn */
+    accent-color: #0d9488;
     margin-right: 6px;
+    margin-left: 2px;
     margin-top: 6px;
     cursor: pointer;
     transform: scale(1.1);
     vertical-align: middle;
 }
 
-/* Giá trị hiển thị ở trang thanks.jsp */
+/* ===================================================
+   5. NỘI DUNG HIỂN THỊ (TRANG THANKS.JSP)
+   =================================================== */
 span {
     color: #0f766e;
     font-weight: 600;
     font-size: 0.95rem;
+    display: inline-block;
+    vertical-align: middle;
 }
 
 /* ===================================================
-   NÚT BẤM (BUTTON / SUBMIT)
+   6. NÚT BẤM (JOIN NOW / RETURN)
    =================================================== */
 input[type="submit"] {
     display: block;
     width: 100%;
     max-width: 220px;
-    margin: 25px auto 10px auto;
+    margin: 28px auto 10px auto;
     padding: 12px 20px;
     background-color: #0d9488;
     color: #ffffff;
