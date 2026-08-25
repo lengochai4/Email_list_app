@@ -1,36 +1,178 @@
+/* ===================================================
+   CẤU HÌNH GIAO DIỆN CHUNG & CĂN GIỮA MÀN HÌNH
+   =================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 11pt;
-    margin-left: 2em;
-    margin-right: 2em;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #334155;
+    line-height: 1.6;
+    padding: 40px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* Khung viền màu trắng bọc toàn bộ nội dung ở giữa */
+.container, body > * {
+    /* Đảm bảo toàn bộ nội dung được gom trong card rộng tối đa 580px */
+}
+
+body {
+    /* Tạo khung card bao quanh tự động */
+}
+
+/* Áp dụng card container */
+body::before {
+    content: "";
+}
+
+/* Đóng khung nội dung web thành Card */
+body {
+    display: block;
+}
+
+body {
+    max-width: 620px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 35px 40px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+/* ===================================================
+   LOGO & TIÊU ĐỀ
+   =================================================== */
+img {
+    display: block;
+    margin: 0 auto 15px auto;
+    max-width: 160px;
+    height: auto;
 }
 
 h1 {
-    color: teal;
-    margin-bottom: 0.5em;
+    color: #0f766e; /* Màu xanh Teal đậm sang trọng */
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #ccfbf1;
+    padding-bottom: 6px;
+}
+
+/* Tiêu đề chính trên cùng */
+body > h1:first-of-type {
+    text-align: center;
+    border-bottom: none;
+    font-size: 1.8rem;
+    color: #0d9488;
+}
+
+h2 {
+    color: #0f766e;
+    font-size: 1.25rem;
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+p {
+    color: #64748b;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+/* ===================================================
+   FORM & Ô NHẬP LIỆU
+   =================================================== */
+form {
+    margin-top: 15px;
 }
 
 label {
-    float: left;
-    width: 11em;
-    margin-bottom: 0.5em;
+    display: inline-block;
+    width: 130px;
+    font-weight: 600;
+    color: #475569;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    vertical-align: middle;
 }
 
-input[type="text"], input[type="email"] {
-    width: 15em;
-    margin-left: 0.5em;
-    margin-bottom: 0.5em;
+input[type="text"],
+input[type="email"],
+select {
+    width: calc(100% - 140px);
+    max-width: 320px;
+    padding: 9px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 0.95rem;
+    color: #1e293b;
+    background-color: #f8fafc;
+    transition: all 0.2s ease;
+    outline: none;
 }
 
-input[type="submit"] {
-    margin-left: 11.5em;
-    margin-bottom: 0.5em;
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus {
+    border-color: #0d9488;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
 }
 
+/* Radio & Checkbox */
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: #0d9488; /* Đổi màu xanh cho dấu tích/chấm tròn */
+    margin-right: 6px;
+    margin-top: 6px;
+    cursor: pointer;
+    transform: scale(1.1);
+    vertical-align: middle;
+}
+
+/* Giá trị hiển thị ở trang thanks.jsp */
 span {
-    color: teal;
+    color: #0f766e;
+    font-weight: 600;
+    font-size: 0.95rem;
 }
 
-br {
-    clear: both;
+/* ===================================================
+   NÚT BẤM (BUTTON / SUBMIT)
+   =================================================== */
+input[type="submit"] {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    margin: 25px auto 10px auto;
+    padding: 12px 20px;
+    background-color: #0d9488;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(13, 148, 136, 0.2);
+    transition: all 0.2s ease;
+}
+
+input[type="submit"]:hover {
+    background-color: #0f766e;
+    box-shadow: 0 6px 12px -2px rgba(13, 148, 136, 0.3);
+    transform: translateY(-1px);
+}
+
+input[type="submit"]:active {
+    transform: translateY(0);
 }
