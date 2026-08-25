@@ -30,12 +30,13 @@
     <label>Heard from:</label>
     <span>${param.Choosetopic != null ? param.Choosetopic : "Not specified"}</span><br><br>
 
-    <label>Announcements:</label>
-    <span>
-        <c:if test="${not empty param.c1}">• Would like special offers<br></c:if>
-        <c:if test="${not empty param.c2}">• Send email announcements<br></c:if>
-        <c:if test="${empty param.c1 and empty param.c2}">None selected</c:if>
-    </span><br><br>
+        <label>Announcements:</label>
+        <span>
+            ${param.c1 != null ? "• Would like special offers" : ""}
+            ${param.c1 != null && param.c2 != null ? "<br><label>&nbsp;</label>" : ""}
+            ${param.c2 != null ? "• Send email announcements" : ""}
+            ${param.c1 == null && param.c2 == null ? "None selected" : ""}
+        </span><br><br>
 
     <label>Contact via:</label>
     <span>
