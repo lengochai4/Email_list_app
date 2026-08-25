@@ -12,7 +12,7 @@ h1 {
 
 label {
     float: left;
-    width: 6em;
+    width: 11em;
     margin-bottom: 0.5em;
 }
 
@@ -23,7 +23,7 @@ input[type="text"], input[type="email"] {
 }
 
 input[type="submit"] {
-    margin-left: 6.5em;
+    margin-left: 11.5em;
     margin-bottom: 0.5em;
 }
 
