@@ -3,23 +3,47 @@
 <html>
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Murach's Java Servlets and JSP</title>
     <link rel="stylesheet" href="styles/main.css" type="text/css">
 </head>
 <body>
-    <h1>Thanks for joining our email list</h1>
+    <img src="images/murach.png" alt="Murach logo" width="180">
+
+    <h1>Thanks for taking our survey!</h1>
     <p>Here is the information that you entered:</p>
 
-    <label>Email:</label>
-    <span>${user.email}</span><br><br>
-
+    <h2>Your Information:</h2>
     <label>First Name:</label>
-    <span>${user.firstName}</span><br><br>
+    <span>${user.firstName != null ? user.firstName : param.firstName}</span><br><br>
 
     <label>Last Name:</label>
-    <span>${user.lastName}</span><br><br>
+    <span>${user.lastName != null ? user.lastName : param.lastName}</span><br><br>
 
-    <p>To enter another email address, click on the Return button below.</p>
+    <label>Email:</label>
+    <span>${user.email != null ? user.email : param.email}</span><br><br>
+
+    <label>Date of Birth:</label>
+    <span>${param.DateofBirthday}</span><br><br>
+
+    <h2>Survey Responses:</h2>
+    <label>Heard from:</label>
+    <span>${param.Choosetopic != null ? param.Choosetopic : "Not specified"}</span><br><br>
+
+    <label>Announcements:</label>
+    <span>
+        <c:if test="${not empty param.c1}">• Would like special offers<br></c:if>
+        <c:if test="${not empty param.c2}">• Send email announcements<br></c:if>
+        <c:if test="${empty param.c1 and empty param.c2}">None selected</c:if>
+    </span><br><br>
+
+    <label>Contact via:</label>
+    <span>
+        <%-- Lấy giá trị của dropdown select --%>
+        ${param.option == '1' ? 'Email or postal email' : param.option}
+    </span><br><br>
+
+    <p>To enter another survey, click on the Return button below.</p>
     <form action="emailList" method="post">
         <input type="hidden" name="action" value="join">
         <input type="submit" value="Return">

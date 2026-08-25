@@ -7,14 +7,13 @@
     <link rel="stylesheet" href="styles/main.css" type="text/css">
 </head>
 <body>
-<h1>Join our email list</h1>
-<p>To join our email list, enter your name and email address below.</p>
-
+<img src="images/murach.png" alt="Murach logo" width="180">
+<h1>Survey</h1>
+<p>If you have a moment, we'd appreciate it if you would fill out this survey</p>
 <form action="emailList" method="post">
     <input type="hidden" name="action" value="add">
 
-    <label>Email:</label>
-    <input type="email" name="email" required><br><br>
+    <h1>Your information</h1>
 
     <label>First Name:</label>
     <input type="text" name="firstName" required><br><br>
@@ -22,6 +21,27 @@
     <label>Last Name:</label>
     <input type="text" name="lastName" required><br><br>
 
+    <label>Email:</label>
+    <input type="email" name="email" required><br><br>
+
+    <label>Date of Birth</label>
+    <input type="text" name="DateofBirthday" required><br><br>
+
+    <h1>How did you hear about us?</h1>
+    <input type="radio" name="Choosetopic" value="Search engine">Search engine
+    <input type="radio" name="Choosetopic" value="Word of mouth">World of mouth
+    <input type="radio" name="Choosetopic" value="Social Media">Social Media
+    <input type="radio" name="Choosetopic" value="other">other
+
+    <h1>Would you like to receive announcements about new CDs and special offers</h1>
+
+    <input type="checkbox" name="c1">YES, I'd like that. <br>
+    <input type="checkbox" name="c2">YES, please send me email announcements. <br>
+
+    Please contact me by:
+    <select name="option">
+        <option value="1"> Email or postal email </option>
+    </select> <br><br>
     <label>&nbsp;</label>
     <input type="submit" value="Join Now" id="submit">
 </form>
